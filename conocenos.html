@@ -3,44 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conócenos - Saberes App</title>
+    <title>Galería - Saberes App</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .conocenos-container { display: flex; flex-direction: column; gap: 30px; }
-        .img-responsive { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 2px solid var(--border-color); }
-        .history-grid { display: flex; flex-direction: column; gap: 15px; }
-        .logo-features { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }
-        .feature-item { background: var(--bg-app); padding: 15px; border-radius: 10px; display: flex; align-items: flex-start; gap: 15px; border: 1px solid var(--border-color); }
-        .visit-grid { display: flex; flex-direction: column; gap: 20px; }
-        .contact-grid { display: flex; flex-direction: column; gap: 20px; background: var(--bg-card); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
-        .contact-list { padding: 20px; }
-        .contact-item { display: flex; align-items: center; text-decoration: none; color: inherit; padding: 15px 0; border-bottom: 1px solid var(--border-color); transition: 0.2s; }
-        .contact-item:hover { background: rgba(255,255,255,0.05); border-radius: 8px; padding-left: 10px; }
-        .contact-item:last-child { border-bottom: none; }
-        .contact-icon { font-size: 1.5rem; color: var(--verde); width: 40px; text-align: center; }
-        .contact-info { flex: 1; margin-left: 15px; }
-        .contact-title { display: block; font-size: 1.1rem; color: var(--texto-main); font-weight: 600; margin-bottom: 2px; }
-        .contact-subtitle { color: var(--texto-muted); font-size: 0.95rem; }
-        .contact-arrow { color: var(--texto-muted); font-size: 0.9rem; }
-        .btn-narrador { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--verde); color: white; border: none; padding: 15px 25px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 20px auto 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        .btn-narrador:hover { background: #6a7a47; transform: translateY(-2px); }
-        .btn-narrador.playing { background: #d9534f; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(217, 83, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0); } }
-        @media (min-width: 1024px) {
-            .conocenos-container { max-width: 1100px; margin: 0 auto; }
-            .img-responsive { height: 400px; }
-            .history-grid { flex-direction: row; align-items: center; gap: 40px; }
-            .history-grid .img-wrapper { flex: 1; }
-            .history-grid .text-wrapper { flex: 1; }
-            .logo-features { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-            .visit-grid { flex-direction: row; gap: 30px; }
-            .visit-grid > div { flex: 1; }
-            .contact-grid { flex-direction: row; }
-            .contact-grid > img { width: 50%; height: auto; object-fit: cover; }
-            .contact-list { width: 50%; display: flex; flex-direction: column; justify-content: center; }
-        }
-    </style>
 </head>
 <body>
     <div class="app-container">
@@ -52,6 +17,7 @@
                     <span class="logo-slogan">de la Vainilla</span>
                 </div>
             </div>
+            <div class="header-slogan">"El aroma de nuestra historia, el sabor de nuestra tradición"</div>
             <div class="header-actions">
                 <button class="icon-btn" onclick="toggleTheme()" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
                 <button class="hamburger-btn" onclick="toggleHamburger(true)"><i class="fa-solid fa-bars"></i></button>
@@ -78,76 +44,9 @@
         </aside>
 
         <main class="app-content">
-            <div class="conocenos-container">
-                <div class="info-card" style="text-align: center; background: linear-gradient(rgba(74, 48, 37, 0.9), rgba(74, 48, 37, 0.9)), url('https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4'); background-size: cover; background-position: center; color: var(--crema); padding: 40px 20px;">
-                    <h1 class="slogan-hero" style="color: var(--dorado) !important;">"El aroma de nuestra historia, el sabor de nuestra tradición"</h1>
-                    <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Conoce el legado familiar, la cultura y la pasión que hay detrás de cada platillo que preparamos para ti.</p>
-                    <audio id="audio-historia" preload="metadata" style="display:none;">
-                        <source src="historia.mp4" type="audio/mp4">
-                        <source src="historia.mp4" type="video/mp4">
-                    </audio>
-                    <button id="btn-narrador" class="btn-narrador" onclick="controlarNarrador()"><i class="fa-solid fa-volume-high"></i> Escuchar Historia</button>
-                </div>
-
-                <h2 class="section-title">Nuestra Historia</h2>
-                <div id="texto-narracion" style="display: none;">Nuestra historia... se remonta a nuestros bisabuelos y abuelos, quienes trabajaron en la época de mayor auge de la vainilla junto a la familia Tremari. De ellos aprendimos el arte del cultivo, la cosecha... y el beneficio tradicional para secar las vainas y despertar su aroma. La segunda generación, integrada por nuestros padres y tíos, continuó la tradición y fundó Vailipap... Vainilla y Licores de Papantla, una marca con más de veinte años de trayectoria. Hoy, la generación actual decidió abrir las puertas de este proyecto familiar. Así nació Saberes Ancestrales de la Vainilla... un espacio donde la gastronomía, la artesanía y la historia se unen... para mostrarte el verdadero valor de nuestra tierra.</div>
-
-                <div class="history-grid">
-                    <div class="img-wrapper">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwzfvdLH1TzBTT8ViwcJU6wkN2vRgZNaHvNCVM7sRlFg&s=10" alt="Historia de la Vainilla" class="img-responsive">
-                    </div>
-                    <div class="text-wrapper">
-                        <h3 style="font-size: 1.4rem; color: var(--texto-main); margin-bottom: 15px;">Una Tradición de Generaciones</h3>
-                        <p style="margin-bottom: 15px; text-align: justify; font-size: 1rem; line-height: 1.6;">Nuestra historia se remonta a nuestros bisabuelos y abuelos, quienes trabajaron en la época de mayor auge de la vainilla junto a la familia Tremari. De ellos aprendimos el arte del cultivo, la cosecha y el beneficio tradicional para secar las vainas y despertar su aroma.</p>
-                        <p style="margin-bottom: 15px; text-align: justify; font-size: 1rem; line-height: 1.6;">La segunda generación, integrada por nuestros padres y tíos, continuó la tradición y fundó <strong>Vailipap, Vainilla y Licores de Papantla</strong>, una marca con más de veinte años de trayectoria dedicada a transformar esta joya agrícola en productos únicos.</p>
-                        <p style="text-align: justify; font-size: 1rem; line-height: 1.6;">Hoy, la generación actual decidió abrir las puertas de este proyecto familiar. Así nació <strong>Saberes Ancestrales de la Vainilla</strong>: un espacio donde la gastronomía, la artesanía y la historia se unen para mostrarte el verdadero valor de nuestra tierra.</p>
-                    </div>
-                </div>
-
-                <h2 class="section-title" style="margin-top: 30px;">El Significado de Nuestro Logo</h2>
-                <div class="info-card">
-                    <p style="margin-bottom: 20px; text-align: center; font-size: 1rem; color: var(--texto-muted);">Nuestro logotipo es un rombo que integra las cuatro áreas principales de nuestra experiencia:</p>
-                    <div class="logo-features">
-                        <div class="feature-item"><i class="fa-solid fa-house" style="color: var(--dorado); font-size: 1.8rem;"></i><div><strong style="color: var(--texto-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">La Casita (El Museo)</strong><p style="font-size: 0.95rem; color: var(--texto-muted); line-height: 1.4;">Conserva fotografías antiguas y herramientas que narran la historia de la vainilla.</p></div></div>
-                        <div class="feature-item"><i class="fa-solid fa-hands" style="color: var(--dorado); font-size: 1.8rem;"></i><div><strong style="color: var(--texto-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">Las Manos (Los Talleres)</strong><p style="font-size: 0.95rem; color: var(--texto-muted); line-height: 1.4;">Representan el trabajo artesanal y la transmisión de conocimientos.</p></div></div>
-                        <div class="feature-item"><i class="fa-solid fa-fire" style="color: var(--dorado); font-size: 1.8rem;"></i><div><strong style="color: var(--texto-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">El Fogón (La Cocina)</strong><p style="font-size: 0.95rem; color: var(--texto-muted); line-height: 1.4;">Simboliza la unión de la gastronomía y la tradición.</p></div></div>
-                        <div class="feature-item"><i class="fa-solid fa-leaf" style="color: var(--dorado); font-size: 1.8rem;"></i><div><strong style="color: var(--texto-main); font-size: 1.1rem; display: block; margin-bottom: 5px;">Las Guías (Los Sembradíos)</strong><p style="font-size: 0.95rem; color: var(--texto-muted); line-height: 1.4;">El origen de todo: el cultivo y los conocimientos agrícolas heredados.</p></div></div>
-                    </div>
-                </div>
-
-                <h2 class="section-title" style="margin-top: 30px;">Visítanos</h2>
-                <p style="text-align: center; margin-bottom: 20px; font-size: 1rem; color: var(--texto-muted);">Te esperamos en Papantla. Toca el botón para ver la ubicación exacta en Google Maps.</p>
-                <div class="visit-grid">
-                    <div class="info-card" style="border-left: 5px solid var(--dorado);">
-                        <h3 style="font-size: 1.2rem; margin-bottom: 15px;"><i class="fa-solid fa-tree" style="color: var(--verde);"></i> Centro Turístico</h3>
-                        <img src="https://img.restaurantguru.com/r085-design-Centro-Turistico-Saberes-Ancestrales-de-la-Vainilla-2022-09.jpg" alt="Centro Turístico" class="img-responsive" style="height: 220px; margin-bottom: 15px;">
-                        <p style="margin: 0 0 20px 0; font-size: 0.95rem; line-height: 1.5;">Aquí encontrarás los sembradíos demostrativos, el museo histórico, los talleres artesanales y un hermoso mirador con vista a nuestra tierra.</p>
-                        <a href="https://maps.app.goo.gl/7oVFk2wfuPodurtj6" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width" style="text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1rem; padding: 12px;"><i class="fa-solid fa-location-dot"></i> Abrir en Google Maps</a>
-                    </div>
-                    <div class="info-card" style="border-left: 5px solid var(--dorado);">
-                        <h3 style="font-size: 1.2rem; margin-bottom: 15px;"><i class="fa-solid fa-utensils" style="color: var(--dorado);"></i> Restaurante</h3>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_yNnZ3Bwen6vySOdE4tG2aaPSbmkBBdI9GcRNLlF7XfSuHzixDFV2ieHK&s=10" alt="Restaurante" class="img-responsive" style="height: 220px; margin-bottom: 15px;">
-                        <p style="margin: 0 0 20px 0; font-size: 0.95rem; line-height: 1.5;">El lugar perfecto para disfrutar de nuestra gastronomía tradicional.</p>
-                        <a href="https://maps.app.goo.gl/7oVFk2wfuPodurtj6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary full-width" style="text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1rem; padding: 12px;"><i class="fa-solid fa-map-location-dot"></i> Abrir en Google Maps</a>
-                    </div>
-                </div>
-
-                <h2 class="section-title" style="margin-top: 30px;">¿Necesitas ayuda?</h2>
-                <p style="text-align: center; margin-bottom: 20px; color: var(--texto-muted); font-size: 1rem;">Estamos para atenderte. Comunícate con nosotros.</p>
-                <div class="contact-grid">
-                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/f5/90/c8/caption.jpg?w=1200&h=-1&s=1" alt="Interior del Restaurante">
-                    <div class="contact-list">
-                        <a href="tel:7841150077" class="contact-item"><i class="fa-solid fa-phone contact-icon"></i><div class="contact-info"><strong class="contact-title">Teléfono</strong><span class="contact-subtitle">784 115 0077</span></div><i class="fa-solid fa-chevron-right contact-arrow"></i></a>
-                        <a href="mailto:fe_barragan@hotmail.com" class="contact-item"><i class="fa-solid fa-envelope contact-icon"></i><div class="contact-info"><strong class="contact-title">Correo electrónico</strong><span class="contact-subtitle">fe_barragan@hotmail.com</span></div><i class="fa-solid fa-chevron-right contact-arrow"></i></a>
-                        <a href="https://instagram.com/saberesancestralesdelavainilla" target="_blank" rel="noopener noreferrer" class="contact-item"><i class="fa-brands fa-instagram contact-icon"></i><div class="contact-info"><strong class="contact-title">Instagram</strong><span class="contact-subtitle">@saberesancestralesdelavainilla</span></div><i class="fa-solid fa-chevron-right contact-arrow"></i></a>
-                        <a href="https://www.facebook.com/people/Saberes-Ancestrales-de-la-Vainilla/100065387684673/" target="_blank" rel="noopener noreferrer" class="contact-item"><i class="fa-brands fa-facebook-f contact-icon"></i><div class="contact-info"><strong class="contact-title">Facebook</strong><span class="contact-subtitle">Saberes Ancestrales de la Vainilla</span></div><i class="fa-solid fa-chevron-right contact-arrow"></i></a>
-                    </div>
-                </div>
-
-                <div style="text-align: center; margin-top: 10px; margin-bottom: 30px;">
-                    <a href="tel:7841150077" class="btn btn-primary full-width" style="padding: 15px; font-size: 1.1rem; text-decoration: none; display: inline-block; border-radius: 30px; width: 100%; max-width: 400px;"><i class="fa-solid fa-phone"></i> Contáctanos Ahora</a>
-                </div>
-            </div>
+            <h2 class="section-title">Nuestra Galería</h2>
+            <p style="text-align:center; color:var(--texto-muted); margin-bottom:20px;">Un vistazo a nuestra tradición y nuestros platillos</p>
+            <div id="galeria-grid" class="gallery-grid"></div>
 
             <footer class="app-footer">
                 © 2026 <strong>Saberes Ancestrales de la Vainilla</strong>. Todos los derechos reservados.<br>
@@ -157,7 +56,7 @@
 
         <nav class="bottom-nav">
             <a href="index.html" class="nav-item"><span class="icon"><i class="fa-solid fa-house"></i></span><span class="label">Inicio</span></a>
-            <a href="conocenos.html" class="nav-item active"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
+            <a href="conocenos.html" class="nav-item"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
             <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="login.html" class="nav-item"><span class="icon"><i class="fa-solid fa-user"></i></span><span class="label">Mi Cuenta</span></a>
         </nav>
