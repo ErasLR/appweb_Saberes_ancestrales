@@ -6,22 +6,11 @@
     <title>Saberes App - Restaurante</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- =======================================================
-         LINK DE LA IMAGEN DE VAINILLA (GUARDADO AQUÍ PARA NO PERDERLO):
-         https://jardindelzen.com/wp-content/uploads/2016/12/vainilla-1024x768.jpg
-         ======================================================= -->
-    
     <style>
-        /* Forzamos la imagen de la vainilla en el Hero de esta página */
         .hero-app {
             background-image: linear-gradient(rgba(74, 48, 37, 0.9), rgba(74, 48, 37, 0.9)), url('https://jardindelzen.com/wp-content/uploads/2016/12/vainilla-1024x768.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
         }
-        
-        /* Ajuste para que en Modo Oscuro (verde) el fondo combine con la paleta */
         body.dark-mode .hero-app {
             background-image: linear-gradient(rgba(15, 20, 17, 0.85), rgba(15, 20, 17, 0.85)), url('https://jardindelzen.com/wp-content/uploads/2016/12/vainilla-1024x768.jpg');
         }
@@ -29,7 +18,6 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- CABECERA -->
         <header class="app-header">
             <div class="logo-area" onclick="window.location.href='index.html'">
                 <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/80/C58B45/FFFFFF?text=S'">
@@ -40,30 +28,53 @@
             </div>
             <div class="header-actions">
                 <button class="icon-btn" onclick="toggleTheme()" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger-btn" onclick="toggleHamburger(true)"><i class="fa-solid fa-bars"></i></button>
             </div>
         </header>
 
-        <!-- CONTENIDO -->
+        <div id="drawer-overlay" class="drawer-overlay" onclick="toggleHamburger(false)"></div>
+        <aside id="drawer-menu" class="drawer">
+            <div class="drawer-header">
+                <h3>Menú</h3>
+                <button class="drawer-close" onclick="toggleHamburger(false)"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <a href="index.html" class="drawer-item"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="conocenos.html" class="drawer-item"><i class="fa-solid fa-leaf"></i> Conócenos</a>
+            <a href="menu.html" class="drawer-item"><i class="fa-solid fa-utensils"></i> Menú</a>
+            <a href="reservaciones.html" class="drawer-item"><i class="fa-solid fa-calendar-check"></i> Reservaciones</a>
+            <a href="galeria.html" class="drawer-item"><i class="fa-solid fa-images"></i> Galería</a>
+            <a href="resenas.html" class="drawer-item"><i class="fa-solid fa-star"></i> Reseñas</a>
+            <div class="drawer-divider"></div>
+            <a href="login.html" class="drawer-item"><i class="fa-solid fa-user"></i> Mi Cuenta</a>
+            <a href="tel:7841150077" class="drawer-item"><i class="fa-solid fa-phone"></i> Llamar al restaurante</a>
+            <div class="drawer-hours">
+                <h4><i class="fa-solid fa-clock"></i> Horarios</h4>
+                <div class="hours-row"><span>Lun - Vie</span><strong>9:00 AM - 10:00 PM</strong></div>
+                <div class="hours-row"><span>Sáb - Dom</span><strong>9:00 AM - 11:00 PM</strong></div>
+            </div>
+        </aside>
+
         <main class="app-content">
-            <!-- HERO con la imagen de la vainilla asegurada desde el <style> de arriba -->
             <div class="hero-app">
-                <h1>El auténtico sabor de Papantla</h1>
+                <h1 class="slogan-hero">"El aroma de nuestra historia, el sabor de nuestra tradición"</h1>
                 <p>Disfruta de nuestros platillos preparados con vainilla natural.</p>
                 <button class="btn btn-primary" onclick="window.location.href='menu.html'">Ordenar Ahora</button>
             </div>
-
-            <!-- Info card -->
             <div class="info-card">
                 <h3>Bienvenido a Saberes de la Vainilla</h3>
                 <p>Somos un restaurante familiar dedicado a preservar la tradición de la vainilla. Ingresa para ordenar a domicilio.</p>
             </div>
+
+            <footer class="app-footer">
+                © 2026 <strong>Saberes Ancestrales de la Vainilla</strong>. Todos los derechos reservados.<br>
+                Papantla de Olarte, Veracruz · Hecho con tradición y vainilla 🌿
+            </footer>
         </main>
 
-        <!-- NAVEGACIÓN -->
         <nav class="bottom-nav">
             <a href="index.html" class="nav-item active"><span class="icon"><i class="fa-solid fa-house"></i></span><span class="label">Inicio</span></a>
-            <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="conocenos.html" class="nav-item"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
+            <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="login.html" class="nav-item"><span class="icon"><i class="fa-solid fa-user"></i></span><span class="label">Mi Cuenta</span></a>
         </nav>
     </div>
