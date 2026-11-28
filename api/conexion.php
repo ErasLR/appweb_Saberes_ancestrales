@@ -1,10 +1,8 @@
 <?php
 function Conectarse() {
-    // Cambia "saberes_vainilla" si tu base de datos se llama diferente
     $link = mysqli_connect("localhost", "root", "", "saberes_vainilla");
-    if(!$link) { 
-        return false; 
-    }
+    if(!$link) { die(json_encode(["error" => "Error al conectar con MySQL."])); }
+    mysqli_set_charset($link, "utf8mb4");
     return $link;
 }
 ?>
