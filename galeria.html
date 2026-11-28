@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Saberes App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area" onclick="window.location.href='index.html'">
+                <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/75/C58B45/FFFFFF?text=S'">
+                <div class="logo-texto">
+                    <span class="logo-nombre">Saberes Ancestrales</span>
+                    <span class="logo-slogan">de la Vainilla</span>
+                </div>
+            </div>
+            <div class="header-slogan">"El aroma de nuestra historia, el sabor de nuestra tradición"</div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger-btn" onclick="toggleHamburger(true)"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <div id="drawer-overlay" class="drawer-overlay" onclick="toggleHamburger(false)"></div>
+        <aside id="drawer-menu" class="drawer">
+            <div class="drawer-header"><h3>Menú</h3><button class="drawer-close" onclick="toggleHamburger(false)"><i class="fa-solid fa-xmark"></i></button></div>
+            <a href="index.html" class="drawer-item"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="conocenos.html" class="drawer-item"><i class="fa-solid fa-leaf"></i> Conócenos</a>
+            <a href="menu.html" class="drawer-item"><i class="fa-solid fa-utensils"></i> Menú</a>
+            <a href="reservaciones.html" class="drawer-item"><i class="fa-solid fa-calendar-check"></i> Reservaciones</a>
+            <a href="galeria.html" class="drawer-item"><i class="fa-solid fa-images"></i> Galería</a>
+            <a href="resenas.html" class="drawer-item"><i class="fa-solid fa-star"></i> Reseñas</a>
+            <div class="drawer-divider"></div>
+            <a href="login.html" class="drawer-item"><i class="fa-solid fa-user"></i> Mi Cuenta</a>
+            <a href="tel:7841150077" class="drawer-item"><i class="fa-solid fa-phone"></i> Llamar al restaurante</a>
+            <div class="drawer-hours">
+                <h4><i class="fa-solid fa-clock"></i> Horarios</h4>
+                <div class="hours-row"><span>Lun - Vie</span><strong>9:00 AM - 10:00 PM</strong></div>
+                <div class="hours-row"><span>Sáb - Dom</span><strong>9:00 AM - 11:00 PM</strong></div>
+            </div>
+        </aside>
+
+        <main class="app-content">
+            <h2 class="section-title">Nuestra Galería</h2>
+            <p style="text-align:center; color:var(--texto-muted); margin-bottom:20px;">Un vistazo a nuestra tradición y nuestros platillos</p>
+            <div id="galeria-grid" class="gallery-grid"></div>
+
+            <footer class="app-footer">
+                © 2026 <strong>Saberes Ancestrales de la Vainilla</strong>. Todos los derechos reservados.<br>
+                Papantla de Olarte, Veracruz · Hecho con tradición y vainilla 🌿
+            </footer>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><span class="icon"><i class="fa-solid fa-house"></i></span><span class="label">Inicio</span></a>
+            <a href="conocenos.html" class="nav-item"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
+            <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
+            <a href="login.html" class="nav-item"><span class="icon"><i class="fa-solid fa-user"></i></span><span class="label">Mi Cuenta</span></a>
+        </nav>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
