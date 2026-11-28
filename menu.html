@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú - Saberes App</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,14 +18,37 @@
                     <span class="logo-slogan">de la Vainilla</span>
                 </div>
             </div>
+            <div class="header-slogan">"El aroma de nuestra historia, el sabor de nuestra tradición"</div>
             <div class="header-actions">
                 <button class="icon-btn" onclick="toggleTheme()" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger-btn" onclick="toggleHamburger(true)"><i class="fa-solid fa-bars"></i></button>
             </div>
         </header>
 
+        <div id="drawer-overlay" class="drawer-overlay" onclick="toggleHamburger(false)"></div>
+        <aside id="drawer-menu" class="drawer">
+            <div class="drawer-header">
+                <h3>Menú</h3>
+                <button class="drawer-close" onclick="toggleHamburger(false)"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <a href="index.html" class="drawer-item"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="conocenos.html" class="drawer-item"><i class="fa-solid fa-leaf"></i> Conócenos</a>
+            <a href="menu.html" class="drawer-item"><i class="fa-solid fa-utensils"></i> Menú</a>
+            <a href="reservaciones.html" class="drawer-item"><i class="fa-solid fa-calendar-check"></i> Reservaciones</a>
+            <a href="galeria.html" class="drawer-item"><i class="fa-solid fa-images"></i> Galería</a>
+            <a href="resenas.html" class="drawer-item"><i class="fa-solid fa-star"></i> Reseñas</a>
+            <div class="drawer-divider"></div>
+            <a href="login.html" class="drawer-item"><i class="fa-solid fa-user"></i> Mi Cuenta</a>
+            <a href="tel:7841150077" class="drawer-item"><i class="fa-solid fa-phone"></i> Llamar al restaurante</a>
+            <div class="drawer-hours">
+                <h4><i class="fa-solid fa-clock"></i> Horarios</h4>
+                <div class="hours-row"><span>Lun - Vie</span><strong>9:00 AM - 10:00 PM</strong></div>
+                <div class="hours-row"><span>Sáb - Dom</span><strong>9:00 AM - 11:00 PM</strong></div>
+            </div>
+        </aside>
+
         <main class="app-content">
             <h2 class="section-title">Menú Oficial</h2>
-            
             <div class="filtros-scroll">
                 <button class="chip active" onclick="filtrarMenu('Todas', this)">Todas</button>
                 <button class="chip" onclick="filtrarMenu('Especialidades', this)">Especialidades</button>
@@ -34,23 +57,26 @@
                 <button class="chip" onclick="filtrarMenu('Postres', this)">Postres</button>
                 <button class="chip" onclick="filtrarMenu('Bebidas', this)">Bebidas</button>
             </div>
-            
             <div id="contenedor-menu" class="grid-menu"></div>
-            
             <button class="floating-cart-btn" onclick="abrirCarrito()">
                 <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span>
             </button>
+
+            <footer class="app-footer">
+                © 2026 <strong>Saberes Ancestrales de la Vainilla</strong>. Todos los derechos reservados.<br>
+                Papantla de Olarte, Veracruz · Hecho con tradición y vainilla 🌿
+            </footer>
         </main>
 
         <nav class="bottom-nav">
             <a href="index.html" class="nav-item"><span class="icon"><i class="fa-solid fa-house"></i></span><span class="label">Inicio</span></a>
-            <a href="menu.html" class="nav-item active"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="conocenos.html" class="nav-item"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
+            <a href="menu.html" class="nav-item active"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="login.html" class="nav-item"><span class="icon"><i class="fa-solid fa-user"></i></span><span class="label">Mi Cuenta</span></a>
         </nav>
     </div>
 
-    <!-- MODAL DE INGREDIENTES -->
+    <!-- MODAL DE PERSONALIZACIÓN -->
     <div id="custom-modal" class="modal-overlay hidden">
         <div class="modal-content">
             <h3 id="custom-title">Personalizar Platillo</h3>
@@ -60,61 +86,72 @@
         </div>
     </div>
 
-    <!-- MODAL DEL CARRITO Y PAGO -->
+    <!-- MODAL DEL CARRITO -->
     <div id="cart-modal" class="modal-overlay hidden">
         <div class="modal-content">
             <h3>Tu Pedido</h3>
             <div id="cart-items" class="cart-items-list"></div>
             <hr>
             <h3 id="cart-total">Total: $0.00</h3>
-            
+            <div id="aviso-saldo-container"></div>
+
             <div id="payment-step-1">
                 <h4 style="margin-top:15px; color:var(--texto-main); font-size:1.1rem;">Datos de Entrega</h4>
-                
                 <div class="input-group">
                     <label>Teléfono de contacto</label>
-                    <input type="tel" id="del-tel" required>
+                    <input type="tel" id="del-tel" required maxlength="10">
                 </div>
-
-                <!-- SELECTOR DE COLONIA PARA EL ENVÍO -->
                 <div class="input-group">
-                    <label>Colonia de entrega (Costo de envío)</label>
+                    <label>Colonia de entrega (Costo de envío y tiempo)</label>
                     <select id="del-colonia" class="payment-select" onchange="calcularEnvio()" required>
                         <option value="">Selecciona tu colonia...</option>
-                        <option value="Centro">Centro ($30)</option>
-                        <option value="Barrio del Zapote">Barrio del Zapote ($30)</option>
-                        <option value="Barrio de la Cruz">Barrio de la Cruz ($30)</option>
-                        <option value="Benito Juárez">Benito Juárez ($50)</option>
-                        <option value="Emiliano Zapata">Emiliano Zapata ($50)</option>
-                        <option value="Lázaro Cárdenas">Lázaro Cárdenas ($80)</option>
-                        <option value="Otra">Otra colonia ($80)</option>
+                        <option value="Centro">Centro — $10 · 30 min</option>
+                        <option value="Barrio del Zapote">Barrio del Zapote — $10 · 30 min</option>
+                        <option value="Barrio de la Cruz">Barrio de la Cruz — $10 · 30 min</option>
+                        <option value="Benito Juárez">Benito Juárez — $15 · 45 min</option>
+                        <option value="Emiliano Zapata">Emiliano Zapata — $15 · 45 min</option>
+                        <option value="Lázaro Cárdenas">Lázaro Cárdenas — $20 · 60 min</option>
+                        <option value="Otra">Otra colonia — $20 · 60 min</option>
                     </select>
                 </div>
-
+                <div id="tiempo-entrega">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <div>
+                        <strong>Tu pedido llega en aprox. 30 min</strong>
+                        <small>Preparación + envío</small>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="input-group" style="flex: 2;">
                         <label>Calle</label>
-                        <input type="text" id="del-calle" required>
+                        <input type="text" id="del-calle" required maxlength="150">
                     </div>
                     <div class="input-group" style="flex: 1;">
                         <label>Número Ext.</label>
-                        <input type="text" id="del-num" required>
+                        <input type="text" id="del-num" required maxlength="20">
                     </div>
                 </div>
                 <div class="input-group">
-                    <label>Especificaciones para el repartidor (Opcional)</label>
-                    <textarea id="del-notas" rows="2" placeholder="Ej. Edificio blanco, depto 4..."></textarea>
+                    <label>Especificaciones (Opcional)</label>
+                    <textarea id="del-notas" rows="2" maxlength="200" placeholder="Ej. Edificio blanco, depto 4..."></textarea>
                 </div>
-
                 <hr style="margin: 15px 0; border: 1px dashed var(--border-color);">
-
                 <div class="input-group">
-                    <label>Método de pago</label>
-                    <select id="payment-method" class="payment-select">
-                        <option value="Efectivo">Efectivo (Pagar al repartidor)</option>
-                        <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
-                        <option value="Tarjeta de Débito">Tarjeta de Débito</option>
-                    </select>
+    <label>Método de pago</label>
+    <select id="payment-method" class="payment-select" onchange="actualizarBotonPago()" required>
+        <option value="">Selecciona método de pago...</option>
+        <option value="Efectivo">Efectivo (Pagar al repartidor)</option>
+        <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+        <option value="Tarjeta de Débito">Tarjeta de Débito</option>
+    </select>
+</div>
+<button class="btn btn-primary full-width" id="btn-continuar-pago" onclick="irAPago()" disabled>Selecciona método de pago</button>
+                <div class="input-group">
+                    <label>Verificación humana</label>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span id="captcha-pedido-pregunta" style="background:var(--bg-app); padding:14px; border-radius:10px; font-weight:bold; color:var(--texto-main); border:1px solid var(--border-color); white-space:nowrap;"></span>
+                        <input type="number" id="captcha-pedido-respuesta" placeholder="Respuesta" style="flex:1;">
+                    </div>
                 </div>
                 <button class="btn btn-primary full-width" onclick="irAPago()">Continuar al Pago</button>
                 <button class="btn btn-secondary full-width mt-10" onclick="cerrarCarrito()">Seguir pidiendo</button>
@@ -122,7 +159,7 @@
 
             <div id="payment-step-card" class="hidden">
                 <h3 id="card-form-title"><i class="fa-solid fa-credit-card"></i> Datos de Tarjeta</h3>
-                <div class="input-group"><label>Nombre en la tarjeta</label><input type="text" id="card-name" placeholder="Como aparece en la tarjeta"></div>
+                <div class="input-group"><label>Nombre en la tarjeta</label><input type="text" id="card-name" maxlength="50" placeholder="Como aparece en la tarjeta"></div>
                 <div class="input-group"><label>Número de tarjeta</label><input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19"></div>
                 <div class="row">
                     <div class="input-group"><label>MM/AA</label><input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5"></div>
@@ -134,53 +171,64 @@
         </div>
     </div>
 
-    <!-- MODAL DEL TICKET CON DESGLOSE DE ENVÍO -->
+    <!-- TICKET REALISTA -->
     <div id="ticket-modal" class="modal-overlay hidden">
         <div class="modal-content" style="text-align:center;">
             <h3 style="color:var(--verde); margin-bottom: 10px;"><i class="fa-solid fa-circle-check"></i> ¡Pago Exitoso!</h3>
             <p>Revisa tu comprobante y descárgalo.</p>
-            
-            <div id="ticket-pdf-area" style="padding:20px; background:white; color:black; width:100%; max-width:320px; margin:15px auto; text-align:left; font-family: Arial, sans-serif; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-                <h2 style="font-family:Georgia; text-align:center; margin-bottom:5px;">Saberes Artesanales</h2>
-                <p style="text-align:center; font-size:10px; margin-bottom:15px;">de la Vainilla</p>
-                
-                <hr style="margin:10px 0; border-top: 1px dashed #000;">
-                <p><strong>Folio:</strong> <span id="ticket-folio"></span></p>
-                <p><strong>Fecha:</strong> <span id="ticket-fecha"></span></p>
-                <p><strong>Cliente:</strong> <span id="ticket-nombre"></span></p>
-                <p><strong>Teléfono:</strong> <span id="ticket-tel"></span></p>
-                <p><strong>Dirección:</strong> <span id="ticket-dir"></span></p>
-                <p><strong>Método de Pago:</strong> <span id="ticket-metodo"></span></p>
-                <hr style="margin:10px 0; border-top: 1px dashed #000;">
-                
-                <div id="ticket-items" style="font-size:12px; margin-bottom: 10px;"></div>
-                
-                <hr style="margin:10px 0; border-top: 1px dashed #000;">
-                
-                <!-- DESGLOSE DE COSTOS -->
-                <div style="text-align:right; font-size:14px; margin-bottom: 5px;">
-                    <p>Subtotal: <span id="ticket-subtotal"></span></p>
-                    <p>Costo de Envío: <span id="ticket-envio"></span></p>
+            <div id="ticket-pdf-area">
+                <div class="ticket-header">
+                    <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/70/C58B45/FFFFFF?text=S'">
+                    <h2>SABERES ANCESTRALES</h2>
+                    <div class="slogan-tk">de la Vainilla</div>
+                    <div class="info-tk">
+                        Calle Principal #123, Centro<br>
+                        Papantla de Olarte, Ver. C.P. 93400<br>
+                        Tel: 784 115 0077 · RFC: SAB260115ABC<br>
+                        www.saberesdelavainilla.mx
+                    </div>
                 </div>
-                
-                <h3 style="text-align:right; border-top: 1px solid #000; padding-top: 10px; margin-top: 10px;">Total Pagado: <span id="ticket-total"></span></h3>
-                
-                <div style="text-align:center; margin-top: 25px;">
-                    <p style="font-size:12px; font-style:italic;">"El aroma de nuestra historia, el sabor de nuestra tradición."</p>
-                    <p style="font-size:14px; font-weight:bold; margin-top:10px;">¡Gracias por tu preferencia, <span id="ticket-gracias-nombre"></span>!</p>
+                <div class="ticket-body">
+                    <div class="row-info"><span><strong>Folio:</strong></span><span id="ticket-folio"></span></div>
+                    <div class="row-info"><span><strong>Fecha:</strong></span><span id="ticket-fecha"></span></div>
+                    <div class="row-info"><span><strong>Cliente:</strong></span><span id="ticket-nombre"></span></div>
+                    <div class="row-info"><span><strong>Teléfono:</strong></span><span id="ticket-tel"></span></div>
+                    <div class="row-info"><span><strong>Entrega:</strong></span><span id="ticket-dir" style="text-align:right; max-width:60%; font-size:9px;"></span></div>
+                    <div class="row-info"><span><strong>Pago:</strong></span><span id="ticket-metodo"></span></div>
+                    <div class="row-info"><span><strong>Tiempo estimado:</strong></span><span id="ticket-tiempo">30 min</span></div>
+                    <div class="ticket-sep"></div>
+                    <div id="ticket-items" class="ticket-items"></div>
+                    <div class="ticket-sep"></div>
+                    <div class="ticket-totales">
+                        <div class="row-info"><span>Subtotal (sin IVA)</span><span id="ticket-subtotal"></span></div>
+                        <div class="row-info"><span>IVA (16%)</span><span id="ticket-iva"></span></div>
+                        <div class="row-info"><span>Costo de Envío</span><span id="ticket-envio"></span></div>
+                        <div class="row-info ticket-descuento" id="ticket-descuento-row" style="display:none;">
+                            <span>Descuento por puntos</span>
+                            <span id="ticket-descuento"></span>
+                        </div>
+                    </div>
+                    <div class="ticket-total-final">
+                        <span>TOTAL PAGADO</span>
+                        <span id="ticket-total"></span>
+                    </div>
+                </div>
+                <div class="ticket-puntos">⭐ +<span id="ticket-puntos">0</span> PUNTOS GANADOS</div>
+                <div class="ticket-footer">
+                    <div class="gracias">¡Gracias por tu preferencia, <span id="ticket-gracias-nombre"></span>!</div>
+                    <div class="frase">"El aroma de nuestra historia, el sabor de nuestra tradición."</div>
+                    <div style="font-size:8px; color:#4A3025; font-weight:bold;">¡VUELVE PRONTO!</div>
+                    <div class="legal">
+                        Este ticket NO es un comprobante fiscal.<br>
+                        Conserva tu ticket para cualquier aclaración.<br>
+                        © 2026 Saberes Ancestrales de la Vainilla
+                    </div>
                 </div>
             </div>
-            
             <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-                <button class="btn btn-primary full-width" onclick="descargarTicketPDF()">
-                    <i class="fa-solid fa-download"></i> Descargar Ticket PDF
-                </button>
-                <button class="btn btn-secondary full-width" onclick="window.location.href='login.html'">
-                    <i class="fa-solid fa-list-check"></i> Ver en Mis Compras
-                </button>
-                <button class="btn btn-secondary full-width" onclick="window.location.href='index.html'">
-                    Volver al Inicio
-                </button>
+                <button class="btn btn-primary full-width" onclick="descargarTicketPDF()"><i class="fa-solid fa-download"></i> Descargar Ticket PDF</button>
+                <button class="btn btn-secondary full-width" onclick="window.location.href='login.html'"><i class="fa-solid fa-list-check"></i> Ver en Mis Compras</button>
+                <button class="btn btn-secondary full-width" onclick="window.location.href='index.html'">Volver al Inicio</button>
             </div>
         </div>
     </div>
