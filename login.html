@@ -10,55 +10,71 @@
 <body>
     <div class="app-container">
         <header class="app-header">
-            <div class="logo-area">
+            <div class="logo-area" onclick="window.location.href='index.html'">
                 <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/75/C58B45/FFFFFF?text=S'">
-                <div class="logo-texto" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <div class="logo-texto">
                     <span class="logo-nombre">Saberes Ancestrales</span>
                     <span class="logo-slogan">de la Vainilla</span>
                 </div>
             </div>
+            <div class="header-slogan">"El aroma de nuestra historia, el sabor de nuestra tradición"</div>
             <div class="header-actions">
                 <button class="icon-btn" onclick="toggleTheme()" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                <button class="hamburger-btn" onclick="toggleHamburger(true)"><i class="fa-solid fa-bars"></i></button>
             </div>
         </header>
-        
+
+        <div id="drawer-overlay" class="drawer-overlay" onclick="toggleHamburger(false)"></div>
+        <aside id="drawer-menu" class="drawer">
+            <div class="drawer-header"><h3>Menú</h3><button class="drawer-close" onclick="toggleHamburger(false)"><i class="fa-solid fa-xmark"></i></button></div>
+            <a href="index.html" class="drawer-item"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="conocenos.html" class="drawer-item"><i class="fa-solid fa-leaf"></i> Conócenos</a>
+            <a href="menu.html" class="drawer-item"><i class="fa-solid fa-utensils"></i> Menú</a>
+            <a href="reservaciones.html" class="drawer-item"><i class="fa-solid fa-calendar-check"></i> Reservaciones</a>
+            <a href="galeria.html" class="drawer-item"><i class="fa-solid fa-images"></i> Galería</a>
+            <a href="resenas.html" class="drawer-item"><i class="fa-solid fa-star"></i> Reseñas</a>
+            <div class="drawer-divider"></div>
+            <a href="login.html" class="drawer-item"><i class="fa-solid fa-user"></i> Mi Cuenta</a>
+            <a href="tel:7841150077" class="drawer-item"><i class="fa-solid fa-phone"></i> Llamar al restaurante</a>
+            <div class="drawer-hours">
+                <h4><i class="fa-solid fa-clock"></i> Horarios</h4>
+                <div class="hours-row"><span>Lun - Vie</span><strong>9:00 AM - 10:00 PM</strong></div>
+                <div class="hours-row"><span>Sáb - Dom</span><strong>9:00 AM - 11:00 PM</strong></div>
+            </div>
+        </aside>
+
         <main class="app-content">
             <div id="auth-guest">
                 <div id="auth-initial-view">
-                    <!-- Tarjeta Café -->
                     <div class="auth-card-brown">
-                        <i class="fa-solid fa-user-plus auth-icon"></i>
+                        <i class="fa-solid fa-user-plus auth-icon-circle"></i>
                         <h3>¿Eres nuevo?</h3>
                         <p>Crea una cuenta para comenzar a realizar tus pedidos.</p>
                         <button class="btn-auth-cream" onclick="mostrarForm('register')">Crear una cuenta</button>
                     </div>
-
-                    <!-- Tarjeta Blanca -->
                     <div class="auth-card-white">
-                        <i class="fa-solid fa-arrow-right-to-bracket auth-icon-brown"></i>
+                        <i class="fa-solid fa-arrow-right-to-bracket auth-icon-circle-outline"></i>
                         <h3>¿Ya tienes una cuenta?</h3>
                         <p>Inicia sesión y continúa con tus pedidos.</p>
                         <button class="btn-auth-green" onclick="mostrarForm('login')">Iniciar sesión</button>
                     </div>
                 </div>
 
-                <!-- FORMULARIO DE LOGIN -->
                 <div id="form-login" class="auth-form-container hidden">
-                    <div class="auth-form-header">
-                        <h3>Iniciar Sesión</h3>
-                    </div>
+                    <div class="auth-form-header"><h3>Iniciar Sesión</h3></div>
                     <form onsubmit="event.preventDefault(); loginCliente();">
-                        <div class="input-group"><label>Teléfono</label><input type="tel" id="log-tel" required placeholder="Ej. 7841234567"></div>
-                        
                         <div class="input-group">
-                            <label>Contraseña</label>
+                            <label>Teléfono (10 dígitos)</label>
+                            <input type="tel" id="log-tel" required maxlength="10" minlength="10" pattern="\d{10}" placeholder="Ej. 7841234567">
+                        </div>
+                        <div class="input-group">
+                            <label>Contraseña (4 letras + 2 números)</label>
                             <div class="password-wrapper" style="position: relative;">
-                                <input type="password" id="log-pass" required style="padding-right: 40px;">
+                                <input type="password" id="log-pass" required maxlength="6" minlength="6" pattern="(?=(?:.*[A-Za-z]){4})(?=(?:.*\d){2})[A-Za-z0-9]{6}" title="Debe tener exactamente 4 letras y 2 números (ej: Abcd12)" placeholder="Ej: Abcd12" style="padding-right: 40px;">
                                 <i class="fa-solid fa-eye" onclick="togglePassword('log-pass', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--texto-muted);"></i>
                             </div>
+                            <small style="color: var(--texto-muted); font-size: 0.78rem; margin-top: 4px; display: block;"><i class="fa-solid fa-circle-info"></i> Exactamente 4 letras y 2 números</small>
                         </div>
-
-                        <!-- CAPTCHA LOGIN -->
                         <div class="input-group">
                             <label>Verificación humana</label>
                             <div style="display:flex; gap:10px; align-items:center;">
@@ -66,31 +82,24 @@
                                 <input type="number" id="captcha-login-respuesta" required placeholder="Respuesta" style="flex:1;">
                             </div>
                         </div>
-                        
                         <button type="submit" class="btn btn-primary full-width mt-10">Entrar</button>
                     </form>
-                    <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; cursor: pointer; color: var(--dorado); font-weight: bold;" onclick="volverAlInicioAuth()">
-                        <i class="fa-solid fa-arrow-left"></i> Regresar a opciones
-                    </p>
+                    <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; cursor: pointer; color: var(--dorado); font-weight: bold;" onclick="volverAlInicioAuth()"><i class="fa-solid fa-arrow-left"></i> Regresar a opciones</p>
                 </div>
 
-                <!-- FORMULARIO DE REGISTRO -->
                 <div id="form-register" class="auth-form-container hidden">
-                    <div class="auth-form-header">
-                        <h3>Crear Cuenta</h3>
-                    </div>
+                    <div class="auth-form-header"><h3>Crear Cuenta</h3></div>
                     <form onsubmit="event.preventDefault(); registerCliente();">
-                        <div class="input-group"><label>Nombre Completo</label><input type="text" id="reg-nombre" required></div>
-                        <div class="input-group"><label>Teléfono</label><input type="tel" id="reg-tel" required></div>
-                        
+                        <div class="input-group"><label>Nombre Completo (máx. 50)</label><input type="text" id="reg-nombre" required maxlength="50"></div>
+                        <div class="input-group"><label>Teléfono (10 dígitos)</label><input type="tel" id="reg-tel" required maxlength="10" minlength="10" pattern="\d{10}"></div>
                         <div class="input-group">
-                            <label>Contraseña</label>
+                            <label>Contraseña (4 letras + 2 números)</label>
                             <div class="password-wrapper" style="position: relative;">
-                                <input type="password" id="reg-pass" required style="padding-right: 40px;">
+                                <input type="password" id="reg-pass" required maxlength="6" minlength="6" pattern="(?=(?:.*[A-Za-z]){4})(?=(?:.*\d){2})[A-Za-z0-9]{6}" title="Debe tener exactamente 4 letras y 2 números (ej: Abcd12)" placeholder="Ej: Abcd12" style="padding-right: 40px;">
                                 <i class="fa-solid fa-eye" onclick="togglePassword('reg-pass', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--texto-muted);"></i>
                             </div>
+                            <small style="color: var(--texto-muted); font-size: 0.78rem; margin-top: 4px; display: block;"><i class="fa-solid fa-circle-info"></i> Ejemplo: <strong>Abcd12</strong> o <strong>1a2b3c</strong></small>
                         </div>
-
                         <div class="input-group">
                             <label>Colonia</label>
                             <select id="reg-colonia" required onchange="mostrarOtraColonia()">
@@ -104,20 +113,13 @@
                                 <option value="Otra">Otra (Escribir mi colonia)</option>
                             </select>
                         </div>
-
-                        <div class="input-group hidden" id="grupo-otra-colonia">
-                            <label>Escribe tu Colonia</label>
-                            <input type="text" id="reg-otra-colonia">
-                        </div>
-
-                        <div class="input-group"><label>Calle</label><input type="text" id="reg-calle" required></div>
+                        <div class="input-group hidden" id="grupo-otra-colonia"><label>Escribe tu Colonia</label><input type="text" id="reg-otra-colonia" maxlength="100"></div>
+                        <div class="input-group"><label>Calle</label><input type="text" id="reg-calle" required maxlength="150"></div>
                         <div class="row">
-                            <div class="input-group"><label>Número Ext.</label><input type="text" id="reg-num" required></div>
-                            <div class="input-group"><label>Interior (Opc.)</label><input type="text" id="reg-int"></div>
+                            <div class="input-group"><label>Número Ext.</label><input type="text" id="reg-num" required maxlength="20"></div>
+                            <div class="input-group"><label>Interior (Opc.)</label><input type="text" id="reg-int" maxlength="20"></div>
                         </div>
-                        <div class="input-group"><label>Referencias (Para el repartidor)</label><textarea id="reg-ref" rows="2" placeholder="Ej. Casa de dos pisos, portón negro..."></textarea></div>
-
-                        <!-- CAPTCHA REGISTRO -->
+                        <div class="input-group"><label>Referencias</label><textarea id="reg-ref" rows="2" maxlength="200" placeholder="Ej. Casa de dos pisos, portón negro..."></textarea></div>
                         <div class="input-group">
                             <label>Verificación humana</label>
                             <div style="display:flex; gap:10px; align-items:center;">
@@ -125,31 +127,31 @@
                                 <input type="number" id="captcha-register-respuesta" required placeholder="Respuesta" style="flex:1;">
                             </div>
                         </div>
-
                         <button type="submit" class="btn btn-primary full-width mt-10">Registrarme</button>
                     </form>
-                    <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; cursor: pointer; color: var(--dorado); font-weight: bold;" onclick="volverAlInicioAuth()">
-                        <i class="fa-solid fa-arrow-left"></i> Regresar a opciones
-                    </p>
+                    <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; cursor: pointer; color: var(--dorado); font-weight: bold;" onclick="volverAlInicioAuth()"><i class="fa-solid fa-arrow-left"></i> Regresar a opciones</p>
                 </div>
             </div>
 
-            <div id="auth-user" class="auth-form-container hidden" style="text-align:center;">
-                <h3>Hola, <span id="user-name-display"></span></h3>
-                <p>¿Qué deseas hacer hoy?</p>
-                <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <div id="auth-user" class="hidden">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                     <button class="btn btn-primary full-width" onclick="window.location.href='menu.html'"><i class="fa-solid fa-utensils"></i> Pedir Comida</button>
                     <button class="btn btn-secondary full-width" onclick="cargarMisCompras()"><i class="fa-solid fa-clock-rotate-left"></i> Mis Compras</button>
                 </div>
-                <div id="historial-compras" style="margin-top: 25px; text-align: left; display: none;"></div>
-                <button class="btn btn-secondary full-width mt-10" style="margin-top: 30px; background: transparent; border: 1px solid var(--border-color); color: var(--texto-muted);" onclick="cerrarSesionCliente()">Cerrar Sesión</button>
+                <div id="lealtad-container"></div>
+                <button class="btn btn-secondary full-width mt-10" style="margin-top: 30px; background: transparent; border: 1px solid var(--border-color); color: var(--texto-muted);" onclick="cerrarSesionCliente()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión</button>
             </div>
+
+            <footer class="app-footer">
+                © 2026 <strong>Saberes Ancestrales de la Vainilla</strong>. Todos los derechos reservados.<br>
+                Papantla de Olarte, Veracruz · Hecho con tradición y vainilla 🌿
+            </footer>
         </main>
 
         <nav class="bottom-nav">
             <a href="index.html" class="nav-item"><span class="icon"><i class="fa-solid fa-house"></i></span><span class="label">Inicio</span></a>
-            <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="conocenos.html" class="nav-item"><span class="icon"><i class="fa-solid fa-leaf"></i></span><span class="label">Conócenos</span></a>
+            <a href="menu.html" class="nav-item"><span class="icon"><i class="fa-solid fa-utensils"></i></span><span class="label">Menú</span></a>
             <a href="login.html" class="nav-item active"><span class="icon"><i class="fa-solid fa-user"></i></span><span class="label">Mi Cuenta</span></a>
         </nav>
     </div>
